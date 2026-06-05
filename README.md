@@ -7,7 +7,7 @@
 
 **脑启发的 VLA 数据集核心集选择（Coreset Selection）算法**
 
-视觉认知工程课程设计。借鉴人脑**海马体情景记忆（Hippocampal Episodic Memory）**与**模式分离（Pattern Separation, DG/CA3）**机制，设计 Episode 分层 k-center 贪心最远点采样（Greedy FPS）算法，从 ALOHA 机器人仿真演示数据集（≈20,000 帧）中智能筛选 10% 核心帧，通过 MLP 动作回归 MSE 实验验证"高质量子集 ≥ 随机子集"。
+视觉认知工程课程设计。借鉴人脑**海马体情景记忆** (Hippocampal Episodic Memory) 与**模式分离** (Pattern Separation, DG/CA3) 机制，设计 Episode 分层 k-center 贪心最远点采样（Greedy FPS）算法，从 ALOHA 机器人仿真演示数据集（≈20,000 帧）中智能筛选 10% 核心帧，通过 MLP 动作回归 MSE 实验验证"高质量子集 ≥ 随机子集"。
 
 ---
 
@@ -23,6 +23,8 @@
 ---
 
 ## 算法总览
+
+![总体技术框架](docs/figures/整体示意图.png)
 
 ```
 全量 ≈20,000 帧（50 episodes）
