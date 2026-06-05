@@ -1,0 +1,10 @@
+# ============================================================
+# brain-coreset-vla  脑启发 Coreset 10% 覆写配置
+# 以 configs/default.yaml 为基准，deep-merge 后生效。
+# ============================================================
+
+selection:
+  method: brain_coreset   # 四信号加权打分 + k-means 分层采样（AC3）
+  # brain 子块的所有参数（use_*, weights, kmeans_k, coverage_strata）
+  # 全部继承 default.yaml 的默认值，无需在此重复声明。
+  # 如需覆写（例如权重调优），在此处追加相应键值。

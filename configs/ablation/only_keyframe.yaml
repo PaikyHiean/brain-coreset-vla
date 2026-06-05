@@ -1,0 +1,9 @@
+# 消融：仅开启 keyframe 信号（RAS·夹爪翻转+jerk 峰值）
+# 其余三个信号全部关闭，测试关键帧检测单独的贡献。
+selection:
+  method: brain_coreset
+  brain:
+    use_surprise: false
+    use_keyframe: true
+    use_cluster:  false
+    use_noise:    false

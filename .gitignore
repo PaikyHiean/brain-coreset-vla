@@ -1,0 +1,49 @@
+# ============ Python ============
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.whl
+
+# ============ 虚拟环境 ============
+.env
+.venv
+env/
+venv/
+ENV/
+
+# ============ Jupyter ============
+.ipynb_checkpoints/
+*.ipynb
+
+# ============ 项目特定（体积大或自动生成）============
+# 特征缓存（可由脚本重新生成）
+cache/
+# 实验结果（可由脚本重新生成）
+results/
+# HuggingFace 数据集本地缓存
+data/
+
+# 大型二进制文件
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# ============ 工具缓存 ============
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+
+# ============ 操作系统 ============
+.DS_Store
+Thumbs.db
+desktop.ini

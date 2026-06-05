@@ -1,0 +1,9 @@
+# 消融：关闭 noise 负向惩罚（R1 风险主嫌 #2）
+# 保留 surprise + keyframe + cluster，测试去掉噪声惩罚是否改善 MSE。
+selection:
+  method: brain_coreset
+  brain:
+    use_surprise: true
+    use_keyframe: true
+    use_cluster:  true
+    use_noise:    false   # 关闭：诊断 noise 负向惩罚是否过强

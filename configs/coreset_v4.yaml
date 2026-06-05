@@ -1,0 +1,31 @@
+# ============================================================
+# brain-coreset-vla  Coreset V4：Episode 分层 k-center
+# 以 configs/default.yaml 为基准，deep-merge 后生效。
+#
+# 核心改进：在每个训练 episode（~400 帧）内独立运行 Greedy FPS，
+# 每条演示轨迹贡献 ~50 帧（2000/40 episodes），消除跨 episode 的随机初始帧偏差。
+#
+# 脑机制：海马体情景记忆（episodic memory）——每条经历轨迹独立编码，
+# 不同情景的代表性帧彼此独立筛选，避免全局 FPS 被密集区域"劫持"。
+#
+# 优势（对比 V2/V3 全局 k-center）：
+#   1. 每个 episode 贡献固定比例帧数，跨 seed 方差更小
+#   2. 每条轨迹的视觉状态空间均被均匀代表
+#   3. 消除 seed3 异常（k-center 初始帧选在密集簇导致的偏差）
+#
+# 注：使用 BrainCoresetSelector 以 k-center 模式运行（use_kcenter=true）；
+#     四信号分支（use_surprise / use_keyframe / use_cluster / use_noise）均已关闭，
+#     信号计算完全跳过。_save_kcenter_artifacts 将信号数组填零以保持 artifact 格式。
+# ============================================================
+
+selection:
+  method: brain_coreset
+  brain:
+    use_kcenter: true
+    use_kcenter_stratified: true    # 关键：按 episode 分层 FPS
+    kcenter_pca_dim: 50
+    kcenter_ratio: 1.0              # stratified 模式下此参数被忽略
+    use_keyframe: false
+    use_surprise: false
+    use_cluster: false
+    use_noise: false

@@ -1,0 +1,57 @@
+# ============================================================
+# brain-coreset-vla 全局默认配置
+# 所有实验都以此文件为基准，通过 overlay YAML 做覆写。
+# ============================================================
+
+# 全局随机种子（用于 train/test 划分；实验多种子见 experiment.seeds）
+seed: 42
+
+# ── 数据集 ──────────────────────────────────────────────────
+data:
+  repo_id: lerobot/aloha_sim_transfer_cube_human
+  n_test_episodes: 10         # 按 episode 划分，10 条作为固定测试集
+  action_slice: [7, 14]       # 回归目标：右臂 7-DoF（right_waist … right_gripper）
+
+# ── 特征提取 ────────────────────────────────────────────────
+feature:
+  backbone: resnet18           # resnet18 | clip_vitb32
+  use_language: true           # 注：单指令场景下语言特征为常量，可设 false 做对照
+  cache_path: cache/features_resnet18.npz
+  extract_batch_size: 64       # 每批送入 encode_images 的帧数（64帧原图≈224MB RAM）
+
+# ── MLP 回归器 ──────────────────────────────────────────────
+mlp:
+  hidden: [512, 256, 128]
+  dropout: 0.2
+
+# ── 训练超参 ────────────────────────────────────────────────
+train:
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  batch_size: 128
+  max_epochs: 200
+  patience: 20                 # early stopping：验证 MSE 不改善的最大轮数
+
+# ── 核心集选择 ──────────────────────────────────────────────
+selection:
+  budget_ratio: 0.10           # 预算 = round(0.10 × 20000) = 2000 帧
+  method: random               # random | brain_coreset
+
+  brain:                       # 仅在 method=brain_coreset 时生效
+    # 四信号开关（false = 消融该信号）
+    use_surprise: true         # 预测编码：帧间特征余弦距离（时序冗余）
+    use_keyframe: true         # RAS：夹爪翻转 + jerk（关键帧提权）
+    use_cluster: true          # 分布冗余：k-means 簇密度（大簇降权）
+    use_noise: true            # 次优噪声：异常 jerk / 动作回退（降权）
+
+    # 综合打分权重
+    # score = w1·surprise + w2·keyframe − w3·cluster_density − w4·noise
+    weights: {w1: 1.0, w2: 1.0, w3: 1.0, w4: 1.0}
+
+    kmeans_k: 50               # k-means 聚类簇数
+    coverage_strata: 10        # CCS 式分层采样层数（高剪枝率下保覆盖度）
+
+# ── 实验编排 ────────────────────────────────────────────────
+experiment:
+  seeds: [0, 1, 2, 3, 4]       # 每种策略跑 ≥5 个随机种子，报告均值 ± std
+  out_dir: results/

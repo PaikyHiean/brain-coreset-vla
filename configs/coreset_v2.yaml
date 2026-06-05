@@ -1,0 +1,28 @@
+# ============================================================
+# brain-coreset-vla  Coreset V2：K-center 贪心覆盖采样
+# 以 configs/default.yaml 为基准，deep-merge 后生效。
+#
+# 核心改进：用海马体模式分离（k-center Greedy FPS）替代
+# 原四信号打分方案，直接最大化特征空间覆盖度。
+#
+# 选择策略：
+#   Part-1 (80% budget = 1600 帧)：PCA(50) 特征空间贪心最远点采样
+#     — 每次选距已选集合余弦距离最大的帧，保证最大覆盖度
+#   Part-2 (20% budget = 400 帧)：keyframe 得分最高的未选帧
+#     — 保证夹爪翻转/动作 jerk 等任务关键时刻被覆盖（RAS 机制）
+# ============================================================
+
+selection:
+  method: brain_coreset
+  brain:
+    # k-center 模式开关
+    use_kcenter: true
+    kcenter_pca_dim: 50       # PCA 降维维度（减少维度诅咒）
+    kcenter_ratio: 0.8        # 80% 用 k-center，20% 用 keyframe 补充
+
+    # keyframe 信号开关（Part-2 补充用）
+    use_keyframe: true        # true = keyframe 补充剩余预算
+    # 以下信号在 k-center 模式下被忽略（use_kcenter=True 时不执行四信号流程）
+    use_surprise: false
+    use_cluster: false
+    use_noise: false

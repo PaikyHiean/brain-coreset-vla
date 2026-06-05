@@ -1,0 +1,9 @@
+# 消融：仅开启 cluster_density 信号（感觉适应·分布冗余惩罚）
+# 打分 = -cluster_density，高分 = 非冗余帧；测试纯分布覆盖策略。
+selection:
+  method: brain_coreset
+  brain:
+    use_surprise: false
+    use_keyframe: false
+    use_cluster:  true
+    use_noise:    false

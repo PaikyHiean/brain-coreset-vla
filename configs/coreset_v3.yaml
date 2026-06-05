@@ -1,0 +1,19 @@
+# ============================================================
+# brain-coreset-vla  Coreset V3：纯 k-center（无 keyframe 补充）
+# 以 configs/default.yaml 为基准，deep-merge 后生效。
+#
+# 与 V2 的区别：去掉 keyframe 补充，所有 2000 帧均由 k-center FPS 选取。
+# 动机：keyframe（关键帧）倾向于选取 jerk 峰值/夹爪翻转时刻等"困难"帧，
+# 可能偏离测试分布（稳定相占多数），去掉后观察是否降低 MSE。
+# ============================================================
+
+selection:
+  method: brain_coreset
+  brain:
+    use_kcenter: true
+    kcenter_pca_dim: 50
+    kcenter_ratio: 1.0    # 全部 budget 用 k-center，无 keyframe 补充
+    use_keyframe: false
+    use_surprise: false
+    use_cluster: false
+    use_noise: false

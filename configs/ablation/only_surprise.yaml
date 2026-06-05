@@ -1,0 +1,9 @@
+# 消融：仅开启 surprise 信号（预测编码·时序冗余）
+# 其余三个信号全部关闭，baseline 测试单信号有效性。
+selection:
+  method: brain_coreset
+  brain:
+    use_surprise: true
+    use_keyframe: false
+    use_cluster:  false
+    use_noise:    false
